@@ -36,149 +36,179 @@ function App() {
     // SEND MESSAGE TO AI
     // ========================================
 
-    const sendAIMessage = async () => {
-        const message = aiInput.trim();
+const sendAIMessage = async () => {
+    const message = aiInput.trim();
 
-        if (!message || aiLoading) {
-            return;
+    if (!message || aiLoading) {
+        return;
+    }
+
+    setAiMessages((previous) => [
+        ...previous,
+        {
+            type: "user",
+            text: message
+        }
+    ]);
+
+    setAiInput("");
+    setAiLoading(true);
+
+    try {
+        const response = await fetch(
+            `${API_BASE}/api/assistant`,
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    message,
+
+                    // ========================================
+                    // CURRENT EMAIL CONTEXT
+                    // ========================================
+
+                    currentEmail: selectedEmail
+                        ? {
+                            id: selectedEmail.id,
+                            sender: selectedEmail.sender,
+                            recipient: selectedEmail.recipient,
+                            subject: selectedEmail.subject,
+                            date: selectedEmail.date,
+                            body: selectedEmail.body
+                        }
+                        : null
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                data.error || "Failed to get AI response"
+            );
+        }
+
+        // ========================================
+        // AI SEARCH EMAILS
+        // ========================================
+
+        if (data.action === "search_emails") {
+            setEmails(data.emails || []);
+            setActiveView("Inbox");
+            setSelectedEmail(null);
+        }
+
+        // ========================================
+        // AI COMPOSE
+        // ========================================
+
+        if (data.action === "compose") {
+            setComposeData({
+                to: data.to || "",
+                subject: data.subject || "",
+                body: data.body || ""
+            });
+
+            setActiveView("Compose");
+            setSelectedEmail(null);
+        }
+
+        // ========================================
+        // AI NAVIGATION
+        // ========================================
+
+        if (data.action === "navigate") {
+            const viewMap = {
+                inbox: "Inbox",
+                sent: "Sent",
+                compose: "Compose"
+            };
+
+            const targetView =
+                viewMap[data.view] || "Inbox";
+
+            setActiveView(targetView);
+            setSelectedEmail(null);
+        }
+
+        // ========================================
+        // AI OPEN EMAIL
+        // ========================================
+
+        if (
+            data.action === "open_email" &&
+            data.email
+        ) {
+            setSelectedEmail(data.email);
+            setActiveView("Inbox");
+        }
+
+        // ========================================
+        // AI RESPONSE
+        // ========================================
+
+        setAiMessages((previous) => [
+            ...previous,
+            {
+                type: "ai",
+                text: data.reply || "Done."
+            }
+        ]);
+
+    } catch (error) {
+        console.error(
+            "AI Assistant error:",
+            error
+        );
+
+        const errorText = (
+            error.message || ""
+        ).toLowerCase();
+
+        let friendlyMessage;
+
+        // Gemini 429 quota error
+        if (
+            errorText.includes("429") ||
+            errorText.includes("resource_exhausted") ||
+            errorText.includes("quota")
+        ) {
+            friendlyMessage =
+                "AI quota is temporarily exhausted. Please try again after the Gemini quota resets.";
+        }
+
+        // Gemini 503 temporary availability error
+        else if (
+            errorText.includes("503") ||
+            errorText.includes("unavailable") ||
+            errorText.includes("high demand")
+        ) {
+            friendlyMessage =
+                "Gemini is temporarily busy. Please try again in a moment.";
+        }
+
+        // Other errors
+        else {
+            friendlyMessage =
+                error.message ||
+                "Sorry, I couldn't process your request.";
         }
 
         setAiMessages((previous) => [
             ...previous,
             {
-                type: "user",
-                text: message
+                type: "ai",
+                text: "❌ " + friendlyMessage
             }
         ]);
 
-        setAiInput("");
-        setAiLoading(true);
-
-        try {
-            const response = await fetch(
-                `${API_BASE}/api/assistant`,
-                {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify({
-                        message,
-
-                        // ========================================
-                        // CURRENT EMAIL CONTEXT
-                        // ========================================
-
-                        currentEmail: selectedEmail
-                            ? {
-                                id: selectedEmail.id,
-                                sender: selectedEmail.sender,
-                                recipient: selectedEmail.recipient,
-                                subject: selectedEmail.subject,
-                                date: selectedEmail.date,
-                                body: selectedEmail.body
-                            }
-                            : null
-                    })
-                }
-            );
-
-            const data = await response.json();
-
-            if (!response.ok) {
-                throw new Error(
-                    data.error || "Failed to get AI response"
-                );
-            }
-
-            // ========================================
-            // AI SEARCH EMAILS
-            // ========================================
-
-            if (data.action === "search_emails") {
-                setEmails(data.emails || []);
-                setActiveView("Inbox");
-                setSelectedEmail(null);
-            }
-
-            // ========================================
-            // AI COMPOSE
-            // ========================================
-
-            if (data.action === "compose") {
-                setComposeData({
-                    to: data.to || "",
-                    subject: data.subject || "",
-                    body: data.body || ""
-                });
-
-                setActiveView("Compose");
-                setSelectedEmail(null);
-            }
-
-            // ========================================
-            // AI NAVIGATION
-            // ========================================
-
-            if (data.action === "navigate") {
-                const viewMap = {
-                    inbox: "Inbox",
-                    sent: "Sent",
-                    compose: "Compose"
-                };
-
-                const targetView =
-                    viewMap[data.view] || "Inbox";
-
-                setActiveView(targetView);
-                setSelectedEmail(null);
-            }
-
-            // ========================================
-            // AI OPEN EMAIL
-            // ========================================
-
-            if (
-                data.action === "open_email" &&
-                data.email
-            ) {
-                setSelectedEmail(data.email);
-                setActiveView("Inbox");
-            }
-
-            // ========================================
-            // AI RESPONSE
-            // ========================================
-
-            setAiMessages((previous) => [
-                ...previous,
-                {
-                    type: "ai",
-                    text: data.reply || "Done."
-                }
-            ]);
-
-        } catch (error) {
-            console.error(
-                "AI Assistant error:",
-                error
-            );
-
-            setAiMessages((previous) => [
-                ...previous,
-                {
-                    type: "ai",
-                    text:
-                        "❌ " +
-                        (error.message ||
-                            "Sorry, I couldn't process your request.")
-                }
-            ]);
-
-        } finally {
-            setAiLoading(false);
-        }
-    };
+    } finally {
+        setAiLoading(false);
+    }
+};
 
     // ========================================
     // ENTER KEY
