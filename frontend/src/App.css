@@ -1,6 +1,11 @@
 /* =========================================================
-   GLOBAL
-========================================================= */
+   NEBULA AI MAIL
+   Gmail-inspired responsive mail client
+   ========================================================= */
+
+/* =========================================================
+   1. GLOBAL RESET
+   ========================================================= */
 
 * {
     box-sizing: border-box;
@@ -12,6 +17,9 @@ body,
     margin: 0;
     width: 100%;
     height: 100%;
+}
+
+html {
     font-family:
         Inter,
         -apple-system,
@@ -20,11 +28,16 @@ body,
         Roboto,
         Arial,
         sans-serif;
+
+    background: #f6f8fc;
+    color: #202124;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
 }
 
 body {
-    background: #f5f7fb;
-    color: #1f2937;
+    overflow: hidden;
+    background: #f6f8fc;
 }
 
 button,
@@ -33,17 +46,33 @@ textarea {
     font: inherit;
 }
 
+button {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid #a8c7fa;
+    outline-offset: 1px;
+}
+
 
 /* =========================================================
-   MAIN APPLICATION LAYOUT
-========================================================= */
+   2. MAIN APPLICATION
+   ========================================================= */
 
 .app {
     display: grid;
-    grid-template-columns: 230px minmax(0, 1fr) 330px;
+
+    grid-template-columns:
+        240px
+        minmax(420px, 1fr)
+        340px;
 
     width: 100%;
     height: 100vh;
+    min-height: 0;
 
     overflow: hidden;
 
@@ -52,66 +81,106 @@ textarea {
 
 
 /* =========================================================
-   SIDEBAR
-========================================================= */
+   3. SIDEBAR
+   ========================================================= */
 
 .sidebar {
     display: flex;
     flex-direction: column;
 
-    width: 230px;
+    width: 240px;
     height: 100vh;
+    min-height: 0;
 
-    padding: 24px 16px;
+    padding: 18px 12px;
 
-    background: #ffffff;
+    background: #f6f8fc;
 
-    border-right: 1px solid #e5e7eb;
+    border-right: 1px solid #e0e3e7;
 
     overflow-y: auto;
+    overflow-x: hidden;
+
+    scrollbar-width: thin;
 }
 
+.sidebar::-webkit-scrollbar {
+    width: 7px;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: #c7cbd1;
+    border-radius: 20px;
+}
+
+
+/* =========================================================
+   4. LOGO
+   ========================================================= */
+
 .logo {
-    padding: 4px 12px 24px;
+    display: flex;
+    align-items: center;
+
+    min-height: 52px;
+
+    padding: 0 14px 18px;
 }
 
 .logo h2 {
     margin: 0;
 
-    font-size: 20px;
-    font-weight: 700;
+    color: #202124;
 
-    color: #111827;
+    font-size: 20px;
+    line-height: 1.2;
+    font-weight: 600;
+
+    letter-spacing: -0.3px;
 
     white-space: nowrap;
 }
 
 
-/* Compose button */
+/* =========================================================
+   5. COMPOSE BUTTON
+   ========================================================= */
 
 .compose-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
     width: 100%;
+    min-height: 52px;
 
-    padding: 12px 16px;
+    padding: 0 20px;
 
-    border: none;
-    border-radius: 10px;
+    border: 0;
+    border-radius: 16px;
 
-    background: #4f46e5;
-    color: white;
+    background: #c2e7ff;
+    color: #001d35;
 
     font-size: 14px;
     font-weight: 600;
 
     cursor: pointer;
 
+    box-shadow:
+        0 1px 2px rgba(60, 64, 67, 0.12);
+
     transition:
-        background 0.2s ease,
-        transform 0.1s ease;
+        background 0.18s ease,
+        box-shadow 0.18s ease,
+        transform 0.12s ease;
 }
 
 .compose-button:hover {
-    background: #4338ca;
+    background: #b3ddf7;
+
+    box-shadow:
+        0 2px 5px rgba(60, 64, 67, 0.18);
 }
 
 .compose-button:active {
@@ -119,15 +188,17 @@ textarea {
 }
 
 
-/* Navigation */
+/* =========================================================
+   6. SIDEBAR NAVIGATION
+   ========================================================= */
 
 .sidebar nav {
     display: flex;
     flex-direction: column;
 
-    gap: 6px;
+    gap: 3px;
 
-    margin-top: 24px;
+    margin-top: 20px;
 }
 
 .nav-button {
@@ -135,15 +206,16 @@ textarea {
     align-items: center;
 
     width: 100%;
+    min-height: 40px;
 
-    padding: 11px 14px;
+    padding: 0 16px;
 
-    border: none;
-    border-radius: 9px;
+    border: 0;
+    border-radius: 0 20px 20px 0;
 
     background: transparent;
 
-    color: #4b5563;
+    color: #444746;
 
     font-size: 14px;
     font-weight: 500;
@@ -153,26 +225,26 @@ textarea {
     cursor: pointer;
 
     transition:
-        background 0.2s ease,
-        color 0.2s ease;
+        background 0.18s ease,
+        color 0.18s ease;
 }
 
 .nav-button:hover {
-    background: #f3f4f6;
-    color: #111827;
+    background: #e9eef6;
+    color: #202124;
 }
 
 .nav-button.active {
-    background: #eef2ff;
-    color: #4338ca;
+    background: #d3e3fd;
+    color: #001d35;
 
-    font-weight: 600;
+    font-weight: 700;
 }
 
 
 /* =========================================================
-   MAIN CONTENT
-========================================================= */
+   7. MAIN CONTENT
+   ========================================================= */
 
 .main-content {
     display: flex;
@@ -181,17 +253,18 @@ textarea {
     min-width: 0;
     min-height: 0;
 
+    width: 100%;
     height: 100vh;
 
-    background: #ffffff;
-
     overflow: hidden;
+
+    background: #ffffff;
 }
 
 
 /* =========================================================
-   TOP BAR
-========================================================= */
+   8. TOP BAR
+   ========================================================= */
 
 .topbar {
     display: flex;
@@ -200,40 +273,52 @@ textarea {
 
     flex-shrink: 0;
 
-    height: 70px;
+    min-height: 72px;
 
     padding: 0 24px;
 
-    border-bottom: 1px solid #e5e7eb;
-
     background: #ffffff;
+
+    border-bottom: 1px solid #e0e3e7;
 }
 
 .topbar h1 {
     margin: 0;
 
-    font-size: 22px;
-    font-weight: 650;
+    color: #202124;
 
-    color: #111827;
+    font-size: 22px;
+    line-height: 1.2;
+    font-weight: 500;
+
+    letter-spacing: -0.2px;
 }
 
 .user-info {
-    padding: 7px 12px;
+    display: flex;
+    align-items: center;
 
-    border-radius: 8px;
+    min-height: 36px;
 
-    background: #f3f4f6;
+    padding: 0 13px;
 
-    color: #4b5563;
+    border: 1px solid #dadce0;
+    border-radius: 18px;
 
-    font-size: 13px;
+    background: #f8fafd;
+
+    color: #5f6368;
+
+    font-size: 12px;
+    font-weight: 500;
+
+    white-space: nowrap;
 }
 
 
 /* =========================================================
-   CONTENT AREA
-========================================================= */
+   9. CONTENT AREA
+   ========================================================= */
 
 .content-area {
     flex: 1;
@@ -244,92 +329,83 @@ textarea {
     overflow-y: auto;
     overflow-x: hidden;
 
-    background: #f8fafc;
+    background: #ffffff;
+
+    scrollbar-width: thin;
+    scrollbar-color: #c7cbd1 transparent;
 }
 
-
-/* Custom scrollbar */
-
-.content-area::-webkit-scrollbar,
-.mail-list::-webkit-scrollbar,
-.chat-area::-webkit-scrollbar,
-.sidebar::-webkit-scrollbar {
+.content-area::-webkit-scrollbar {
     width: 8px;
 }
 
-.content-area::-webkit-scrollbar-track,
-.mail-list::-webkit-scrollbar-track,
-.chat-area::-webkit-scrollbar-track,
-.sidebar::-webkit-scrollbar-track {
+.content-area::-webkit-scrollbar-track {
     background: transparent;
 }
 
-.content-area::-webkit-scrollbar-thumb,
-.mail-list::-webkit-scrollbar-thumb,
-.chat-area::-webkit-scrollbar-thumb,
-.sidebar::-webkit-scrollbar-thumb {
-    background: #cbd5e1;
-    border-radius: 10px;
-}
-
-.content-area::-webkit-scrollbar-thumb:hover,
-.mail-list::-webkit-scrollbar-thumb:hover,
-.chat-area::-webkit-scrollbar-thumb:hover,
-.sidebar::-webkit-scrollbar-thumb:hover {
-    background: #94a3b8;
+.content-area::-webkit-scrollbar-thumb {
+    background: #c7cbd1;
+    border-radius: 20px;
 }
 
 
 /* =========================================================
-   EMAIL LIST
-========================================================= */
+   10. MAIL LIST
+   ========================================================= */
 
 .mail-list {
     width: 100%;
-
     min-height: 100%;
 
     background: #ffffff;
 }
 
 
-/* Individual email */
+/* =========================================================
+   11. EMAIL ROW
+   ========================================================= */
 
 .email-row {
     display: grid;
 
     grid-template-columns:
-        minmax(180px, 0.9fr)
-        minmax(220px, 2fr)
-        minmax(145px, 0.8fr);
+        minmax(150px, 0.9fr)
+        minmax(180px, 2fr)
+        minmax(105px, 0.7fr);
 
     align-items: center;
 
-    min-height: 76px;
+    width: 100%;
+    min-height: 58px;
 
-    padding: 0 22px;
+    padding: 0 20px;
 
-    border-bottom: 1px solid #e5e7eb;
+    border-bottom: 1px solid #edf0f2;
 
     background: #ffffff;
 
     cursor: pointer;
 
     transition:
-        background 0.15s ease,
-        box-shadow 0.15s ease;
+        background 0.12s ease,
+        box-shadow 0.12s ease;
 }
 
 .email-row:hover {
-    background: #f8fafc;
+    background: #f2f6fc;
+
+    box-shadow:
+        inset 0 -1px 0 #e0e3e7;
 }
 
 .email-row:active {
-    background: #f1f5f9;
+    background: #e8f0fe;
 }
 
 
-/* Sender */
+/* =========================================================
+   12. EMAIL SENDER
+   ========================================================= */
 
 .email-sender {
     min-width: 0;
@@ -338,9 +414,9 @@ textarea {
 
     overflow: hidden;
 
-    color: #1f2937;
+    color: #202124;
 
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 600;
 
     white-space: nowrap;
@@ -348,7 +424,9 @@ textarea {
 }
 
 
-/* Subject */
+/* =========================================================
+   13. EMAIL SUBJECT
+   ========================================================= */
 
 .email-info {
     min-width: 0;
@@ -363,48 +441,53 @@ textarea {
 
     overflow: hidden;
 
-    color: #111827;
+    color: #3c4043;
 
-    font-size: 14px;
-    font-weight: 600;
+    font-size: 13px;
+    font-weight: 500;
 
     white-space: nowrap;
     text-overflow: ellipsis;
 }
 
 
-/* Date */
+/* =========================================================
+   14. EMAIL DATE
+   ========================================================= */
 
 .email-date {
     min-width: 0;
 
     overflow: hidden;
 
-    color: #64748b;
+    color: #5f6368;
 
-    font-size: 12px;
+    font-size: 11px;
+    font-weight: 400;
+
+    text-align: right;
 
     white-space: nowrap;
     text-overflow: ellipsis;
-
-    text-align: right;
 }
 
 
 /* =========================================================
-   EMPTY / LOADING STATES
-========================================================= */
+   15. EMPTY / LOADING STATES
+   ========================================================= */
 
 .empty-state {
     display: flex;
+    flex-direction: column;
+
     align-items: center;
     justify-content: center;
 
-    min-height: 300px;
+    min-height: 320px;
 
     padding: 40px;
 
-    color: #64748b;
+    color: #5f6368;
 
     text-align: center;
 }
@@ -412,19 +495,48 @@ textarea {
 .empty-state h2 {
     margin: 0;
 
-    font-size: 16px;
-    font-weight: 500;
+    color: #5f6368;
+
+    font-size: 15px;
+    font-weight: 400;
+}
+
+.empty-state button {
+    margin-top: 16px;
+
+    padding: 9px 18px;
+
+    border: 1px solid #dadce0;
+    border-radius: 18px;
+
+    background: #ffffff;
+    color: #3c4043;
+
+    font-size: 13px;
+
+    cursor: pointer;
+
+    transition:
+        background 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+.empty-state button:hover {
+    background: #f8fafd;
+
+    box-shadow:
+        0 1px 3px rgba(60, 64, 67, 0.16);
 }
 
 
 /* =========================================================
-   EMAIL DETAIL
-========================================================= */
+   16. EMAIL DETAIL
+   ========================================================= */
 
 .email-detail {
     min-height: 100%;
 
-    padding: 28px 32px;
+    padding: 28px 34px;
 
     background: #ffffff;
 }
@@ -432,13 +544,13 @@ textarea {
 .back-button {
     margin-bottom: 24px;
 
-    padding: 9px 14px;
+    padding: 8px 14px;
 
-    border: 1px solid #d1d5db;
-    border-radius: 8px;
+    border: 1px solid #dadce0;
+    border-radius: 18px;
 
     background: #ffffff;
-    color: #374151;
+    color: #3c4043;
 
     font-size: 13px;
     font-weight: 500;
@@ -446,44 +558,57 @@ textarea {
     cursor: pointer;
 
     transition:
-        background 0.2s ease,
-        border-color 0.2s ease;
+        background 0.18s ease,
+        box-shadow 0.18s ease;
 }
 
 .back-button:hover {
-    background: #f9fafb;
-    border-color: #9ca3af;
+    background: #f8fafd;
+
+    box-shadow:
+        0 1px 3px rgba(60, 64, 67, 0.15);
 }
 
 .email-detail h2 {
-    margin: 0 0 18px;
+    max-width: 900px;
 
-    color: #111827;
+    margin: 0 0 20px;
 
-    font-size: 22px;
-    line-height: 1.4;
+    color: #202124;
+
+    font-size: 24px;
+    line-height: 1.35;
+    font-weight: 500;
+
+    overflow-wrap: anywhere;
 }
 
 .email-detail p {
     margin: 8px 0;
 
-    color: #64748b;
+    color: #5f6368;
 
     font-size: 13px;
+}
+
+.email-detail p strong {
+    color: #3c4043;
 }
 
 .email-detail hr {
     margin: 24px 0;
 
     border: 0;
-    border-top: 1px solid #e5e7eb;
+    border-top: 1px solid #e0e3e7;
 }
 
 .email-body {
-    color: #374151;
+    max-width: 900px;
+
+    color: #202124;
 
     font-size: 14px;
-    line-height: 1.7;
+    line-height: 1.75;
 
     white-space: pre-wrap;
 
@@ -492,100 +617,130 @@ textarea {
 
 
 /* =========================================================
-   COMPOSE
-========================================================= */
+   17. COMPOSE
+   ========================================================= */
 
 .compose {
-    max-width: 850px;
+    width: min(850px, 100%);
 
     margin: 0 auto;
 
-    padding: 32px;
+    padding: 34px;
 }
 
 .compose h2 {
     margin: 0 0 24px;
 
-    color: #111827;
+    color: #202124;
 
-    font-size: 22px;
+    font-size: 23px;
+    font-weight: 500;
 }
+
+
+/* Compose fields */
 
 .compose input,
 .compose textarea {
+    display: block;
+
     width: 100%;
 
-    margin-bottom: 14px;
+    margin-bottom: 12px;
 
-    padding: 12px 14px;
+    padding: 13px 14px;
 
-    border: 1px solid #d1d5db;
-    border-radius: 8px;
+    border: 1px solid #dadce0;
+    border-radius: 6px;
 
     outline: none;
 
     background: #ffffff;
-    color: #111827;
+    color: #202124;
 
     font-size: 14px;
 
     transition:
-        border-color 0.2s ease,
-        box-shadow 0.2s ease;
+        border-color 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+.compose input::placeholder,
+.compose textarea::placeholder {
+    color: #80868b;
 }
 
 .compose input:focus,
 .compose textarea:focus {
-    border-color: #6366f1;
+    border-color: #1a73e8;
 
-    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+    box-shadow:
+        0 0 0 2px rgba(26, 115, 232, 0.12);
 }
 
 .compose textarea {
-    min-height: 220px;
+    min-height: 280px;
 
     resize: vertical;
 
     line-height: 1.6;
 }
 
+
+/* Send button */
+
 .send-button {
-    padding: 11px 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 
-    border: none;
-    border-radius: 8px;
+    min-height: 40px;
 
-    background: #4f46e5;
+    padding: 0 22px;
+
+    border: 0;
+    border-radius: 20px;
+
+    background: #0b57d0;
     color: #ffffff;
 
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 600;
 
     cursor: pointer;
 
-    transition: background 0.2s ease;
+    transition:
+        background 0.18s ease,
+        box-shadow 0.18s ease;
 }
 
 .send-button:hover {
-    background: #4338ca;
+    background: #0842a0;
+
+    box-shadow:
+        0 2px 5px rgba(60, 64, 67, 0.18);
 }
 
 .send-button:disabled {
-    opacity: 0.6;
+    opacity: 0.55;
 
     cursor: not-allowed;
+
+    box-shadow: none;
 }
 
-.compose > p {
+.send-status {
     margin-top: 14px;
+
+    color: #5f6368;
 
     font-size: 13px;
 }
 
 
 /* =========================================================
-   AI ASSISTANT PANEL
-========================================================= */
+   18. AI ASSISTANT
+   ========================================================= */
 
 .assistant {
     display: flex;
@@ -594,17 +749,20 @@ textarea {
     min-width: 0;
     min-height: 0;
 
+    width: 340px;
     height: 100vh;
 
-    background: #ffffff;
+    background: #f8fafd;
 
-    border-left: 1px solid #e5e7eb;
+    border-left: 1px solid #e0e3e7;
 
     overflow: hidden;
 }
 
 
-/* Assistant header */
+/* =========================================================
+   19. AI HEADER
+   ========================================================= */
 
 .assistant-header {
     display: flex;
@@ -612,145 +770,169 @@ textarea {
 
     flex-shrink: 0;
 
-    height: 70px;
+    min-height: 72px;
 
     padding: 0 20px;
 
-    border-bottom: 1px solid #e5e7eb;
-
     background: #ffffff;
+
+    border-bottom: 1px solid #e0e3e7;
 }
 
 .assistant-header h2 {
     margin: 0;
 
-    color: #111827;
+    color: #202124;
 
-    font-size: 17px;
-    font-weight: 650;
+    font-size: 16px;
+    font-weight: 600;
 }
 
 
 /* =========================================================
-   CHAT AREA
-========================================================= */
+   20. AI CHAT AREA
+   ========================================================= */
 
 .chat-area {
     flex: 1;
 
     min-height: 0;
 
-    padding: 20px;
+    padding: 18px;
 
     overflow-y: auto;
     overflow-x: hidden;
 
-    background: #f8fafc;
+    scrollbar-width: thin;
+    scrollbar-color: #c7cbd1 transparent;
 }
 
-
-/* AI message */
-
-.ai-message {
-    width: fit-content;
-    max-width: 92%;
-
-    margin-bottom: 14px;
-
-    padding: 12px 14px;
-
-    border-radius: 12px 12px 12px 4px;
-
-    background: #eef2ff;
-    color: #1f2937;
-
-    font-size: 14px;
-    line-height: 1.5;
-
-    overflow-wrap: anywhere;
+.chat-area::-webkit-scrollbar {
+    width: 7px;
 }
 
+.chat-area::-webkit-scrollbar-track {
+    background: transparent;
+}
 
-/* User message */
-
-.user-message {
-    width: fit-content;
-    max-width: 92%;
-
-    margin: 0 0 14px auto;
-
-    padding: 12px 14px;
-
-    border-radius: 12px 12px 4px 12px;
-
-    background: #4f46e5;
-    color: #ffffff;
-
-    font-size: 14px;
-    line-height: 1.5;
-
-    overflow-wrap: anywhere;
+.chat-area::-webkit-scrollbar-thumb {
+    background: #c7cbd1;
+    border-radius: 20px;
 }
 
 
 /* =========================================================
-   QUICK PROMPTS
-========================================================= */
+   21. AI MESSAGE
+   ========================================================= */
+
+.ai-message {
+    width: fit-content;
+    max-width: 90%;
+
+    margin-bottom: 12px;
+
+    padding: 11px 13px;
+
+    border-radius: 6px 16px 16px 16px;
+
+    background: #e8f0fe;
+    color: #202124;
+
+    font-size: 13px;
+    line-height: 1.55;
+
+    overflow-wrap: anywhere;
+
+    box-shadow:
+        0 1px 1px rgba(60, 64, 67, 0.04);
+}
+
+
+/* =========================================================
+   22. USER MESSAGE
+   ========================================================= */
+
+.user-message {
+    width: fit-content;
+    max-width: 90%;
+
+    margin: 0 0 12px auto;
+
+    padding: 11px 13px;
+
+    border-radius: 16px 6px 16px 16px;
+
+    background: #0b57d0;
+    color: #ffffff;
+
+    font-size: 13px;
+    line-height: 1.55;
+
+    overflow-wrap: anywhere;
+
+    box-shadow:
+        0 1px 2px rgba(60, 64, 67, 0.12);
+}
+
+
+/* =========================================================
+   23. AI QUICK PROMPTS
+   ========================================================= */
 
 .example-message {
     display: flex;
     flex-direction: column;
 
-    gap: 8px;
+    gap: 7px;
 
-    margin-top: 18px;
+    margin-top: 20px;
 
-    color: #64748b;
+    color: #5f6368;
 
-    font-size: 12px;
+    font-size: 11px;
 }
 
 .example-message strong {
-    margin-bottom: 2px;
+    margin-bottom: 3px;
 
-    color: #475569;
+    color: #3c4043;
 
     font-size: 12px;
+    font-weight: 600;
 }
 
 .example-message button {
-    align-self: flex-start;
+    align-self: stretch;
 
-    padding: 8px 11px;
+    padding: 9px 11px;
 
-    border: 1px solid #dbe2ea;
+    border: 1px solid #dadce0;
     border-radius: 8px;
 
     background: #ffffff;
-    color: #475569;
+    color: #3c4043;
 
-    font-size: 12px;
+    font-size: 11px;
+
+    text-align: left;
 
     cursor: pointer;
 
     transition:
-        background 0.2s ease,
-        border-color 0.2s ease,
-        color 0.2s ease;
+        background 0.18s ease,
+        border-color 0.18s ease;
 }
 
 .example-message button:hover {
-    background: #eef2ff;
+    background: #f1f3f4;
 
-    border-color: #c7d2fe;
-
-    color: #4338ca;
+    border-color: #c4c7c5;
 }
 
 
 /* =========================================================
-   CHAT INPUT
-========================================================= */
+   24. AI INPUT
+   ========================================================= */
 
 .chat-input {
     display: flex;
@@ -764,9 +946,9 @@ textarea {
 
     padding: 12px;
 
-    border-top: 1px solid #e5e7eb;
-
     background: #ffffff;
+
+    border-top: 1px solid #e0e3e7;
 }
 
 .chat-input input {
@@ -774,166 +956,836 @@ textarea {
 
     min-width: 0;
 
-    height: 44px;
+    height: 42px;
 
     padding: 0 13px;
 
-    border: 1px solid #d1d5db;
-    border-radius: 8px;
+    border: 1px solid #dadce0;
+    border-radius: 21px;
 
     outline: none;
 
-    background: #ffffff;
-    color: #111827;
+    background: #f8fafd;
+    color: #202124;
 
-    font-size: 13px;
+    font-size: 12px;
 
     transition:
-        border-color 0.2s ease,
-        box-shadow 0.2s ease;
+        background 0.18s ease,
+        border-color 0.18s ease,
+        box-shadow 0.18s ease;
 }
 
 .chat-input input:focus {
-    border-color: #6366f1;
+    background: #ffffff;
 
-    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+    border-color: #1a73e8;
+
+    box-shadow:
+        0 0 0 2px rgba(26, 115, 232, 0.1);
 }
 
 .chat-input input:disabled {
-    background: #f3f4f6;
+    background: #f1f3f4;
+
+    cursor: not-allowed;
 }
 
 .chat-input button {
     flex-shrink: 0;
 
-    height: 44px;
+    height: 40px;
 
-    padding: 0 16px;
+    padding: 0 14px;
 
-    border: none;
-    border-radius: 8px;
+    border: 0;
+    border-radius: 20px;
 
-    background: #4f46e5;
+    background: #0b57d0;
     color: #ffffff;
 
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 600;
 
     cursor: pointer;
 
-    transition: background 0.2s ease;
+    transition:
+        background 0.18s ease,
+        transform 0.12s ease;
 }
 
 .chat-input button:hover {
-    background: #4338ca;
+    background: #0842a0;
+}
+
+.chat-input button:active {
+    transform: scale(0.97);
 }
 
 .chat-input button:disabled {
-    background: #c7d2fe;
+    background: #a8c7fa;
 
     cursor: not-allowed;
+
+    transform: none;
 }
 
 
 /* =========================================================
-   RESPONSIVE
-========================================================= */
+   25. RESPONSIVE — SMALL DESKTOP
+   ========================================================= */
 
-@media (max-width: 1100px) {
+@media (max-width: 1200px) {
 
     .app {
-        grid-template-columns: 200px minmax(0, 1fr) 300px;
+        grid-template-columns:
+            220px
+            minmax(360px, 1fr)
+            300px;
+    }
+
+    .sidebar {
+        width: 220px;
+    }
+
+    .assistant {
+        width: 300px;
+    }
+
+    .email-row {
+        grid-template-columns:
+            minmax(130px, 0.8fr)
+            minmax(160px, 1.8fr)
+            minmax(90px, 0.6fr);
+
+        padding: 0 16px;
+    }
+
+    .topbar {
+        padding: 0 18px;
+    }
+}
+
+
+/* =========================================================
+   26. RESPONSIVE — TABLET / SMALL LAPTOP
+   ========================================================= */
+
+@media (max-width: 1000px) {
+
+    .app {
+        grid-template-columns:
+            200px
+            minmax(0, 1fr)
+            280px;
     }
 
     .sidebar {
         width: 200px;
     }
 
-    .email-row {
-        grid-template-columns:
-            minmax(140px, 0.8fr)
-            minmax(180px, 2fr)
-            minmax(100px, 0.7fr);
-
-        padding: 0 16px;
+    .assistant {
+        width: 280px;
     }
 
+    .logo {
+        padding-left: 10px;
+    }
+
+    .logo h2 {
+        font-size: 18px;
+    }
+
+    .email-row {
+        grid-template-columns:
+            minmax(110px, 0.8fr)
+            minmax(140px, 1.7fr)
+            minmax(80px, 0.6fr);
+    }
+
+    .email-detail {
+        padding: 24px;
+    }
 }
 
+
+/* =========================================================
+   27. RESPONSIVE — TABLET
+   ========================================================= */
 
 @media (max-width: 850px) {
 
     .app {
-        grid-template-columns: 180px minmax(0, 1fr);
+        grid-template-columns:
+            190px
+            minmax(0, 1fr);
     }
 
     .sidebar {
-        width: 180px;
+        width: 190px;
     }
 
+    /* AI panel moves out of the main layout */
     .assistant {
         display: none;
     }
 
+    .topbar {
+        min-height: 64px;
+    }
+
+    .email-row {
+        grid-template-columns:
+            minmax(130px, 0.8fr)
+            minmax(180px, 2fr)
+            minmax(90px, 0.6fr);
+
+        min-height: 56px;
+    }
 }
 
 
+/* =========================================================
+   28. RESPONSIVE — MOBILE
+   ========================================================= */
+
 @media (max-width: 650px) {
 
+    body {
+        overflow: auto;
+    }
+
     .app {
-        display: block;
+        display: flex;
+        flex-direction: column;
+
+        width: 100%;
+        height: 100dvh;
+
+        overflow: hidden;
     }
 
     .sidebar {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+
         width: 100%;
         height: auto;
+        min-height: 64px;
 
-        padding: 12px;
+        padding: 8px 10px;
 
-        border-right: none;
-        border-bottom: 1px solid #e5e7eb;
+        border-right: 0;
+        border-bottom: 1px solid #e0e3e7;
+
+        overflow: hidden;
     }
 
     .logo {
-        padding: 4px 8px 12px;
+        flex-shrink: 0;
+
+        padding: 0 10px;
+    }
+
+    .logo h2 {
+        font-size: 16px;
+    }
+
+    .compose-button {
+        width: auto;
+        min-height: 38px;
+
+        padding: 0 14px;
+
+        border-radius: 20px;
+
+        font-size: 12px;
     }
 
     .sidebar nav {
         flex-direction: row;
 
-        margin-top: 10px;
+        gap: 4px;
+
+        margin: 0 0 0 8px;
+
+        overflow-x: auto;
     }
 
     .nav-button {
-        justify-content: center;
+        flex-shrink: 0;
+
+        width: auto;
+        min-height: 36px;
+
+        padding: 0 11px;
+
+        border-radius: 18px;
+
+        font-size: 12px;
     }
 
     .main-content {
-        height: calc(100vh - 145px);
-    }
+        flex: 1;
 
-    .email-row {
-        grid-template-columns: 1fr;
-
-        gap: 5px;
-
-        min-height: auto;
-
-        padding: 14px 16px;
-    }
-
-    .email-date {
-        text-align: left;
+        width: 100%;
+        height: auto;
+        min-height: 0;
     }
 
     .topbar {
-        height: 60px;
+        min-height: 58px;
 
-        padding: 0 16px;
+        padding: 0 14px;
     }
 
-    .compose {
+    .topbar h1 {
+        font-size: 18px;
+    }
+
+    .user-info {
+        min-height: 32px;
+
+        padding: 0 10px;
+
+        font-size: 10px;
+    }
+
+    .content-area {
+        min-height: 0;
+    }
+
+    .email-row {
+        display: block;
+
+        min-height: 0;
+
+        padding: 12px 14px;
+    }
+
+    .email-sender {
+        padding-right: 0;
+        margin-bottom: 4px;
+
+        font-size: 13px;
+    }
+
+    .email-info {
+        padding-right: 0;
+    }
+
+    .email-info strong {
+        font-size: 13px;
+    }
+
+    .email-date {
+        margin-top: 5px;
+
+        text-align: left;
+
+        font-size: 10px;
+    }
+
+    .email-detail {
         padding: 20px 16px;
     }
 
+    .email-detail h2 {
+        font-size: 20px;
+    }
+
+    .compose {
+        width: 100%;
+
+        padding: 22px 16px;
+    }
+
+    .compose h2 {
+        font-size: 20px;
+    }
+
+    .compose textarea {
+        min-height: 220px;
+    }
 }
+
+
+/* =========================================================
+   29. VERY SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 430px) {
+
+    .logo h2 {
+        font-size: 14px;
+    }
+
+    .compose-button {
+        padding: 0 11px;
+
+        font-size: 11px;
+    }
+
+    .nav-button {
+        padding: 0 9px;
+
+        font-size: 11px;
+    }
+
+    .user-info {
+        display: none;
+    }
+
+    .topbar h1 {
+        font-size: 17px;
+    }
+
+    .chat-input {
+        padding: 9px;
+    }
+
+    .chat-input button {
+        padding: 0 12px;
+    }
+}
+
+
+/* =========================================================
+   30. REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+
+/* =========================================================
+   31. FLOATING COMPOSE WINDOW
+   ========================================================= */
+
+.compose-window {
+    position: fixed;
+    right: 28px;
+    bottom: 0;
+
+    width: min(560px, calc(100vw - 40px));
+    height: min(620px, calc(100vh - 80px));
+
+    display: flex;
+    flex-direction: column;
+
+    background: #ffffff;
+
+    border: 1px solid #dadce0;
+    border-radius: 10px 10px 0 0;
+
+    box-shadow:
+        0 8px 30px rgba(60, 64, 67, 0.25);
+
+    overflow: hidden;
+
+    z-index: 1000;
+}
+
+
+/* =========================================================
+   COMPOSE HEADER
+   ========================================================= */
+
+.compose-window-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    min-height: 48px;
+
+    padding: 0 12px 0 16px;
+
+    background: #404040;
+    color: #ffffff;
+
+    flex-shrink: 0;
+}
+
+.compose-window-title {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.compose-window-actions {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.compose-window-actions button {
+    width: 32px;
+    height: 32px;
+
+    border: 0;
+    border-radius: 4px;
+
+    background: transparent;
+    color: #ffffff;
+
+    font-size: 18px;
+    line-height: 1;
+
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition: background 0.15s ease;
+}
+
+.compose-window-actions button:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+
+/* =========================================================
+   COMPOSE BODY
+   ========================================================= */
+
+.compose-window-body {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+    min-height: 0;
+
+    background: #ffffff;
+}
+
+.compose-window-body input {
+    width: 100%;
+
+    min-height: 48px;
+
+    padding: 0 16px;
+
+    border: 0;
+    border-bottom: 1px solid #eeeeee;
+
+    outline: none;
+
+    background: #ffffff;
+    color: #202124;
+
+    font-size: 14px;
+}
+
+.compose-window-body input:focus {
+    border-bottom-color: #dadce0;
+}
+
+.compose-window-body textarea {
+    flex: 1;
+
+    width: 100%;
+    min-height: 0;
+
+    padding: 16px;
+
+    border: 0;
+
+    outline: none;
+
+    resize: none;
+
+    background: #ffffff;
+    color: #202124;
+
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.compose-window-body textarea::placeholder {
+    color: #80868b;
+}
+
+
+/* =========================================================
+   COMPOSE FOOTER
+   ========================================================= */
+
+.compose-window-footer {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    min-height: 64px;
+
+    padding: 10px 16px;
+
+    border-top: 1px solid #eeeeee;
+
+    background: #ffffff;
+
+    flex-shrink: 0;
+}
+
+.compose-window-footer .send-button {
+    min-width: 76px;
+}
+
+.compose-window-footer .send-status {
+    margin: 0;
+
+    overflow: hidden;
+
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+
+/* =========================================================
+   MAXIMIZED COMPOSE
+   ========================================================= */
+
+.compose-window.maximized {
+    top: 20px;
+    right: 20px;
+    bottom: 20px;
+    left: 20px;
+
+    width: auto;
+    height: auto;
+
+    border-radius: 10px;
+}
+
+
+/* =========================================================
+   MINIMIZED COMPOSE
+   ========================================================= */
+
+.compose-minimized {
+    position: fixed;
+
+    right: 28px;
+    bottom: 0;
+
+    width: min(360px, calc(100vw - 40px));
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 8px 0 16px;
+
+    background: #404040;
+    color: #ffffff;
+
+    border-radius: 8px 8px 0 0;
+
+    box-shadow:
+        0 6px 20px rgba(60, 64, 67, 0.25);
+
+    z-index: 1000;
+}
+
+.compose-minimized-title {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    min-width: 0;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.compose-minimized-subject {
+    max-width: 180px;
+
+    overflow: hidden;
+
+    white-space: nowrap;
+    text-overflow: ellipsis;
+
+    font-weight: 400;
+
+    opacity: 0.8;
+}
+
+.compose-minimized .compose-window-actions {
+    flex-shrink: 0;
+}
+
+
+/* =========================================================
+   COMPOSE RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 650px) {
+
+    .compose-window {
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+
+        width: 100%;
+        height: 100dvh;
+
+        border-radius: 0;
+    }
+
+    .compose-window.maximized {
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+
+        border-radius: 0;
+    }
+
+    .compose-minimized {
+        right: 10px;
+        bottom: 10px;
+
+        width: calc(100vw - 20px);
+
+        border-radius: 8px;
+    }
+
+    .compose-minimized-subject {
+        max-width: 120px;
+    }
+}
+
+/* =========================================================
+   FINAL GMAIL-STYLE POLISH
+   ========================================================= */
+
+.email-row {
+    position: relative;
+    transition: background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.email-row:hover {
+    background: #f2f6fc;
+    box-shadow: inset 0 -1px 0 #dfe3e8;
+}
+
+.email-row:hover .email-sender {
+    color: #202124;
+}
+
+.email-sender {
+    font-weight: 600;
+}
+
+.email-info strong {
+    color: #202124;
+    font-weight: 500;
+}
+
+.email-date {
+    font-size: 11px;
+    color: #5f6368;
+}
+
+.nav-button {
+    border-radius: 0 20px 20px 0;
+}
+
+.nav-button.active {
+    font-weight: 700;
+    box-shadow: inset 3px 0 0 #1a73e8;
+}
+
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.topbar h1 {
+    font-weight: 500;
+}
+
+.empty-state {
+    min-height: 400px;
+}
+
+.empty-state h2 {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+/* =========================================================
+   FINAL GMAIL-STYLE POLISH
+   ========================================================= */
+
+.email-row {
+    position: relative;
+    transition: background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.email-row:hover {
+    background: #f2f6fc;
+    box-shadow: inset 0 -1px 0 #dfe3e8;
+}
+
+.email-row:hover .email-sender {
+    color: #202124;
+}
+
+.email-sender {
+    font-weight: 600;
+}
+
+.email-info strong {
+    color: #202124;
+    font-weight: 500;
+}
+
+.email-date {
+    font-size: 11px;
+    color: #5f6368;
+}
+
+.nav-button {
+    border-radius: 0 20px 20px 0;
+}
+
+.nav-button.active {
+    font-weight: 700;
+    box-shadow: inset 3px 0 0 #1a73e8;
+}
+
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.topbar h1 {
+    font-weight: 500;
+}
+
+.empty-state {
+    min-height: 400px;
+}
+
+.empty-state h2 {
+    font-size: 16px;
+    font-weight: 500;
+}
+

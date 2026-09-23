@@ -813,44 +813,34 @@ function Sent() {
 // ========================================
 // COMPOSE
 // ========================================
-
 function Compose({
     composeData,
     setComposeData
 }) {
-
     const [sending, setSending] = useState(false);
     const [message, setMessage] = useState("");
 
+    const [composeMode, setComposeMode] = useState("normal");
+    // normal = floating compose
+    // minimized = small bottom bar
+    // maximized = full content area
 
     const sendEmail = async () => {
-
-        const to =
-            composeData.to.trim();
-
-        const subject =
-            composeData.subject.trim();
-
-        const body =
-            composeData.body.trim();
-
+        const to = composeData.to.trim();
+        const subject = composeData.subject.trim();
+        const body = composeData.body.trim();
 
         if (!to || !subject || !body) {
-
             setMessage(
                 "⚠️ Please fill To, Subject and Body."
             );
-
             return;
         }
-
 
         setSending(true);
         setMessage("");
 
-
         try {
-
             console.log(
                 "Sending email:",
                 {
@@ -860,164 +850,286 @@ function Compose({
                 }
             );
 
+            const response = await fetch(
+                `${API_BASE}/api/send`,
+                {
+                    method: "POST",
 
-            const response =
-                await fetch(
-                    `${API_BASE}/api/send`,
-                    {
-                        method: "POST",
+                    headers: {
+                        "Content-Type":
+                            "application/json"
+                    },
 
-                        headers: {
-                            "Content-Type":
-                                "application/json"
-                        },
-
-                        body: JSON.stringify({
-                            to,
-                            subject,
-                            body
-                        })
-                    }
-                );
-
+                    body: JSON.stringify({
+                        to,
+                        subject,
+                        body
+                    })
+                }
+            );
 
             const data =
                 await response.json();
-
 
             console.log(
                 "Send API response:",
                 data
             );
 
-
             if (!response.ok) {
-
                 throw new Error(
                     data.error ||
                     "Failed to send email"
                 );
-
             }
-
 
             setMessage(
                 "✅ Email sent successfully!"
             );
 
-
-            // Clear Compose fields
             setComposeData({
                 to: "",
                 subject: "",
                 body: ""
             });
 
-
         } catch (error) {
-
             console.error(
                 "Send email error:",
                 error
             );
 
-
-            // IMPORTANT:
-            // Show actual error
             setMessage(
-                `❌ ${error.message ||
-                    "Failed to send email"}`
+                `❌ ${
+                    error.message ||
+                    "Failed to send email"
+                }`
             );
 
         } finally {
-
             setSending(false);
-
         }
-
     };
 
 
+    /* =====================================================
+       MINIMIZED COMPOSE
+       ===================================================== */
+
+    if (composeMode === "minimized") {
+        return (
+            <div className="compose-minimized">
+
+                <div className="compose-minimized-title">
+                    <span>New Message</span>
+
+                    <span className="compose-minimized-subject">
+                        {composeData.subject ||
+                            "New email"}
+                    </span>
+                </div>
+
+                <div className="compose-window-actions">
+
+                    <button
+                        type="button"
+                        title="Restore"
+                        onClick={() =>
+                            setComposeMode("normal")
+                        }
+                    >
+                        □
+                    </button>
+
+                    <button
+                        type="button"
+                        title="Close"
+                        onClick={() =>
+                            setComposeMode("closed")
+                        }
+                    >
+                        ×
+                    </button>
+
+                </div>
+
+            </div>
+        );
+    }
+
+
+    /* =====================================================
+       CLOSED COMPOSE
+       ===================================================== */
+
+    if (composeMode === "closed") {
+        return null;
+    }
+
+
+    /* =====================================================
+       NORMAL / MAXIMIZED COMPOSE
+       ===================================================== */
+
     return (
+        <div
+            className={
+                composeMode === "maximized"
+                    ? "compose-window maximized"
+                    : "compose-window"
+            }
+        >
 
-        <div className="compose">
+            {/* =================================================
+                COMPOSE HEADER
+               ================================================= */}
 
-            <h2>
-                New Email
-            </h2>
+            <div className="compose-window-header">
 
+                <div className="compose-window-title">
+                    New Message
+                </div>
 
-            {/* TO */}
+                <div className="compose-window-actions">
 
-            <input
-                type="email"
-                placeholder="To"
-                value={composeData.to}
-                onChange={(event) =>
-                    setComposeData({
-                        ...composeData,
-                        to: event.target.value
-                    })
-                }
-            />
+                    {/* Minimize */}
 
-
-            {/* SUBJECT */}
-
-            <input
-                type="text"
-                placeholder="Subject"
-                value={composeData.subject}
-                onChange={(event) =>
-                    setComposeData({
-                        ...composeData,
-                        subject:
-                            event.target.value
-                    })
-                }
-            />
+                    <button
+                        type="button"
+                        title="Minimize"
+                        onClick={() =>
+                            setComposeMode(
+                                "minimized"
+                            )
+                        }
+                    >
+                        —
+                    </button>
 
 
-            {/* BODY */}
+                    {/* Maximize / Restore */}
 
-            <textarea
-                placeholder="Write your email..."
-                rows="10"
-                value={composeData.body}
-                onChange={(event) =>
-                    setComposeData({
-                        ...composeData,
-                        body:
-                            event.target.value
-                    })
-                }
-            />
-
-
-            {/* SEND */}
-
-            <button
-                className="send-button"
-                onClick={sendEmail}
-                disabled={sending}
-            >
-                {sending
-                    ? "Sending..."
-                    : "Send Email"}
-            </button>
+                    <button
+                        type="button"
+                        title={
+                            composeMode ===
+                            "maximized"
+                                ? "Restore"
+                                : "Maximize"
+                        }
+                        onClick={() =>
+                            setComposeMode(
+                                composeMode ===
+                                "maximized"
+                                    ? "normal"
+                                    : "maximized"
+                            )
+                        }
+                    >
+                        {composeMode ===
+                        "maximized"
+                            ? "❐"
+                            : "□"}
+                    </button>
 
 
-            {message && (
-                <p className="send-status">
-                    {message}
-                </p>
-            )}
+                    {/* Close */}
+
+                    <button
+                        type="button"
+                        title="Close"
+                        onClick={() =>
+                            setComposeMode("closed")
+                        }
+                    >
+                        ×
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            {/* =================================================
+                COMPOSE BODY
+               ================================================= */}
+
+            <div className="compose-window-body">
+
+                {/* TO */}
+
+                <input
+                    type="email"
+                    placeholder="Recipients"
+                    value={composeData.to}
+                    onChange={(event) =>
+                        setComposeData({
+                            ...composeData,
+                            to: event.target.value
+                        })
+                    }
+                />
+
+
+                {/* SUBJECT */}
+
+                <input
+                    type="text"
+                    placeholder="Subject"
+                    value={composeData.subject}
+                    onChange={(event) =>
+                        setComposeData({
+                            ...composeData,
+                            subject:
+                                event.target.value
+                        })
+                    }
+                />
+
+
+                {/* BODY */}
+
+                <textarea
+                    placeholder="Write your email..."
+                    value={composeData.body}
+                    onChange={(event) =>
+                        setComposeData({
+                            ...composeData,
+                            body: event.target.value
+                        })
+                    }
+                />
+
+            </div>
+
+
+            {/* =================================================
+                COMPOSE FOOTER
+               ================================================= */}
+
+            <div className="compose-window-footer">
+
+                <button
+                    className="send-button"
+                    onClick={sendEmail}
+                    disabled={sending}
+                >
+                    {sending
+                        ? "Sending..."
+                        : "Send"}
+                </button>
+
+                {message && (
+                    <span className="send-status">
+                        {message}
+                    </span>
+                )}
+
+            </div>
 
         </div>
-
     );
 }
-
 
 // ========================================
 // EMAIL DETAIL
